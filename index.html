@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization & Profile</title>
+    <!-- นำเข้า Tailwind CSS สำหรับการจัดการรูปแบบ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้า Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* ซ่อน scrollbar สำหรับบางเบราว์เซอร์เพื่อความสวยงาม */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        
+        /* สไตล์สำหรับส่วนเนื้อหาให้เต็มหน้าจอ */
+        section {
+            min-height: 100vh;
+            padding-top: 5rem; /* เผื่อพื้นที่ให้ Navbar ที่ fixed ไว้ด้านบน */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full bg-white shadow-md z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#home" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-chart-pie text-blue-600 text-2xl"></i>
+                        <span class="font-bold text-xl text-gray-900">DataViz</span>
+                    </a>
+                </div>
+                <!-- Menu สำหรับ Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-blue-600 font-medium transition">หน้าแรก</a>
+                    <a href="#what-is" class="text-gray-600 hover:text-blue-600 font-medium transition">ข้อมูลคืออะไร?</a>
+                    <a href="#types" class="text-gray-600 hover:text-blue-600 font-medium transition">ประเภทกราฟ</a>
+                    <a href="#profile" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-medium transition shadow-sm">ข้อมูลส่วนตัว</a>
+                </div>
+                <!-- ปุ่ม Menu สำหรับ Mobile -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (ซ่อนเป็นค่าเริ่มต้น) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">หน้าแรก</a>
+                <a href="#what-is" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">ข้อมูลคืออะไร?</a>
+                <a href="#types" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">ประเภทกราฟ</a>
+                <a href="#profile" class="block px-3 py-2 text-base font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-md">ข้อมูลส่วนตัว</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Home / Hero -->
+    <section id="home" class="flex items-center bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 mb-4">
+                    เปลี่ยนข้อมูลที่ซับซ้อน<br>
+                    <span class="text-blue-600">ให้เข้าใจง่ายด้วยภาพ</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                    เรียนรู้ความสำคัญของ Data Visualization และเครื่องมือที่จะช่วยให้คุณวิเคราะห์และนำเสนอข้อมูลได้อย่างมีประสิทธิภาพ
+                </p>
+                <a href="#what-is" class="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full text-lg font-medium hover:bg-blue-700 transition shadow-lg hover:shadow-xl">
+                    เริ่มต้นเรียนรู้ <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <!-- ใช้ภาพ Placeholder ที่เกี่ยวกับ Data รูปแบบ SVG -->
+                <div class="w-full max-w-md bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+                    <div class="flex items-end justify-between h-48 mb-4 border-b-2 border-gray-200 pb-2">
+                        <div class="w-1/6 bg-blue-400 rounded-t-sm h-12 hover:bg-blue-500 transition-all duration-500"></div>
+                        <div class="w-1/6 bg-indigo-500 rounded-t-sm h-32 hover:bg-indigo-600 transition-all duration-500"></div>
+                        <div class="w-1/6 bg-teal-400 rounded-t-sm h-20 hover:bg-teal-500 transition-all duration-500"></div>
+                        <div class="w-1/6 bg-blue-600 rounded-t-sm h-40 hover:bg-blue-700 transition-all duration-500"></div>
+                        <div class="w-1/6 bg-purple-500 rounded-t-sm h-24 hover:bg-purple-600 transition-all duration-500"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-400 font-mono mt-2">
+                        <span>จันทร์</span><span>อังคาร</span><span>พุธ</span><span>พฤหัสฯ</span><span>ศุกร์</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: What is Data Visualization -->
+    <section id="what-is" class="bg-white flex items-center py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Data Visualization คืออะไร?</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">เปลี่ยนข้อมูลเป็นภาพ</h3>
+                    <p class="text-gray-600">การนำข้อมูลตัวเลขหรือข้อความจำนวนมาก มาแสดงผลในรูปแบบของกราฟ แผนภูมิ หรือแผนที่ เพื่อให้มองเห็นภาพรวมได้อย่างชัดเจน</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">ค้นพบ Insights</h3>
+                    <p class="text-gray-600">ช่วยให้เราสามารถมองเห็นรูปแบบ (Patterns) แนวโน้ม (Trends) และความผิดปกติ (Outliers) ที่ซ่อนอยู่ในชุดข้อมูลได้อย่างรวดเร็ว</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">สื่อสารอย่างทรงพลัง</h3>
+                    <p class="text-gray-600">เป็นเครื่องมือสำคัญในการเล่าเรื่องด้วยข้อมูล (Data Storytelling) ช่วยให้ผู้อื่นเข้าใจข้อมูลที่ซับซ้อนและนำไปสู่การตัดสินใจได้</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Types of Charts -->
+    <section id="types" class="bg-gray-50 flex items-center py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ประเภทของกราฟยอดนิยม</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">การเลือกใช้กราฟให้เหมาะสมกับประเภทของข้อมูลและวัตถุประสงค์เป็นสิ่งสำคัญที่สุดในการทำ Data Visualization</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Bar Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl text-blue-500 mb-4"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Bar Chart</h3>
+                    <p class="text-sm text-gray-600">เหมาะสำหรับการเปรียบเทียบขนาดหรือปริมาณของข้อมูลในหมวดหมู่ต่างๆ</p>
+                </div>
+                
+                <!-- Line Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl text-green-500 mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Line Chart</h3>
+                    <p class="text-sm text-gray-600">แสดงการเปลี่ยนแปลงของข้อมูลที่เกิดขึ้นตามระยะเวลา (Time-series)</p>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl text-orange-500 mb-4"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Pie Chart</h3>
+                    <p class="text-sm text-gray-600">ใช้เพื่อแสดงสัดส่วนหรือส่วนประกอบของข้อมูลทั้งหมด (เต็ม 100%)</p>
+                </div>
+
+                <!-- Scatter Plot -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-4xl text-purple-500 mb-4"><i class="fa-solid fa-braille"></i></div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Scatter Plot</h3>
+                    <p class="text-sm text-gray-600">แสดงความสัมพันธ์ (Correlation) ระหว่างตัวแปรสองตัวว่ามีทิศทางอย่างไร</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Profile (Last Page) -->
+    <!-- หน้าข้อมูลส่วนตัวตาม Requirement -->
+    <section id="profile" class="bg-gradient-to-br from-indigo-50 via-white to-blue-50 flex items-center py-16 relative overflow-hidden">
+        
+        <!-- ของตกแต่ง Background (Decorative elements) -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-blue-100 opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-indigo-100 opacity-50 blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 text-center">
+            
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">ข้อมูลส่วนตัว</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-10 shadow-xl border border-white max-w-md mx-auto transform hover:scale-[1.02] transition-transform duration-500">
+                
+                <div class="flex flex-col items-center justify-center">
+                    
+                    <!-- 
+                        รูปภาพส่วนตัวในกรอบวงกลม
+                        *ใช้ลิงก์ตรงจาก Google Drive ID: 1wZeJHR_HyTNAMtVJligPXFjDYCP49lIo
+                        ใช้โดเมน googleusercontent เพื่อความเสถียรสูงสุดในการแสดงผลบนเว็บ
+                    -->
+                    <div class="relative mb-6 group">
+                        <!-- กรอบวงกลมด้านนอกสร้างมิติ (Ring) -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-400 to-indigo-500 rounded-full blur opacity-40 group-hover:opacity-70 transition duration-500"></div>
+                        
+                        <!-- แท็กรูปภาพ -->
+                        <img 
+                            src="https://lh3.googleusercontent.com/d/1wZeJHR_HyTNAMtVJligPXFjDYCP49lIo" 
+                            alt="Profile Image" 
+                            class="relative w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-white shadow-lg z-10"
+                            onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=ศุภกร+คงจุน&background=0D8ABC&color=fff&size=256';"
+                        >
+                    </div>
+
+                    <!-- ชื่ออยู่ด้านล่างรูป -->
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-800 tracking-wide mt-2">
+                        ศุภกร คงจุน
+                    </h3>
+                    
+                    <!-- รายละเอียดเพิ่มเติม (Optional) ให้ดูสวยงามขึ้น -->
+                    <p class="text-blue-600 font-medium mt-2 bg-blue-50 px-4 py-1 rounded-full text-sm">
+                        Data Visualization Enthusiast
+                    </p>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-100 w-full flex justify-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400">&copy; 2026 DataViz Project by ศุภกร คงจุน. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับ Mobile Menu และ Smooth Scroll adjustments -->
+    <script>
+        // ควบคุม Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // ซ่อนเมนูมือถือเมื่อคลิกลิงก์
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
